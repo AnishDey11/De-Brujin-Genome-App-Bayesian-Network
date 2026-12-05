@@ -13,7 +13,7 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
 app = FastAPI(title="Genome Reconstruction Studio", version="1.0.0")
-app.mount("/static", StaticFiles(directory=BASE_DIR / "static"), namegit init="static")
+app.mount("/static", StaticFiles(directory=BASE_DIR / "static"), name="static")
 
 SAMPLE_READS = ["ATGCG", "TGCGT", "GCGTA", "CGTAC", "GTACG", "TACGA", "ACGAT", "CGATG", "GATGC", "ATGCC"]
 
