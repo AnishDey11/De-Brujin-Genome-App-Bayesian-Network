@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Genome Reconstruction Studio</title><link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="shell">
+  <header class="topbar"><a class="brand" href="#"><span class="brand-mark">⌬</span><span>GENOME<span class="brand-light">LAB</span></span></a><div class="top-meta"><span class="live-dot"></span> BAYESIAN ASSEMBLY ENGINE <span class="version">v1.0</span></div></header>
+  <main>
+    <section class="hero"><div class="eyebrow">BIOINFORMATICS · SEQUENCE ASSEMBLY</div><h1>Genome <em>Reconstruction</em><br>Studio</h1><p>Assemble short DNA reads into candidate genomes. Explore the De Bruijn graph, quantify sequencing uncertainty, and let Bayesian inference rank the most probable reconstruction.</p><div class="hero-tags"><span>01 / DE BRUIJN GRAPH</span><span>02 / PATH ENUMERATION</span><span>03 / BAYESIAN INFERENCE</span></div></section>
+    <section class="workspace">
+      <aside class="panel input-panel"><div class="panel-heading"><div><div class="eyebrow">INPUT DATA</div><h2>Sequencing reads</h2></div><span class="step">01</span></div>
+        <label for="reads">DNA reads <small>One read per line · A, C, G, T only</small></label><textarea id="reads" spellcheck="false"></textarea>
+        <div class="input-actions"><span id="read-count">10 reads</span><button class="text-btn" id="sample-btn">↻ Load sample dataset</button></div>
+        <div class="settings-grid"><div><label for="k">K-mer size <small>k</small></label><select id="k"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></div><div><label for="error">Sequencing error <small>ε (per base)</small></label><div class="number-wrap"><input id="error" type="number" min="0.0001" max="0.25" step="0.001" value="0.01"></div></div></div>
+        <div class="error-scale"><span>LOW ERROR</span><div class="scale-track"><i></i></div><span>HIGH ERROR</span></div>
+        <button class="primary-btn" id="analyze-btn"><span>Analyze genome</span><b>→</b></button><div class="hint">The backend enumerates complete Eulerian paths and evaluates their posterior probabilities.</div>
+        <div id="error-box" class="error-box hidden"></div>
+      </aside>
+      <section class="results-column">
+        <div class="metrics-grid"><div class="metric"><span class="metric-label">DISTINCT K-MERS</span><strong id="metric-kmers">—</strong><small>Unique graph edges</small></div><div class="metric"><span class="metric-label">GRAPH NODES</span><strong id="metric-nodes">—</strong><small>(k−1)-mer vertices</small></div><div class="metric"><span class="metric-label">CANDIDATES</span><strong id="metric-candidates">—</strong><small>Valid genome paths</small></div><div class="metric accent-metric"><span class="metric-label">TOP POSTERIOR</span><strong id="metric-posterior">—</strong><small>Highest probability</small></div></div>
+        <div class="panel graph-panel"><div class="panel-heading"><div><div class="eyebrow">GRAPH VISUALIZATION</div><h2>De Bruijn graph</h2><p class="subheading">Directed edges represent observed k-mers · edge thickness indicates frequency</p></div><div class="graph-legend"><span><i class="legend-line"></i> k-mer edge</span><span><i class="legend-node"></i> (k−1)-mer node</span></div></div><div id="graph-wrap" class="graph-wrap"><div class="empty-state"><div class="empty-icon">⌘</div><strong>Your graph will appear here</strong><span>Load reads and run the analysis to construct the directed graph.</span></div></div><div class="graph-foot"><span id="graph-summary">AWAITING INPUT</span><span>SELECT A CANDIDATE TO HIGHLIGHT ITS K-MERS</span></div></div>
+        <div class="panel candidates-panel"><div class="panel-heading"><div><div class="eyebrow">POSTERIOR RANKING</div><h2>Candidate reconstructions</h2><p class="subheading">Normalized posterior probability for each complete path</p></div><span class="sort-label">RANKED BY P(G | READS)</span></div><div id="candidates" class="candidate-list"><div class="empty-row">Candidate sequences will appear after analysis.</div></div></div>
+        <div class="panel winner-panel" id="winner-panel"><div class="winner-icon">✳</div><div class="winner-content"><div class="eyebrow">MOST PROBABLE RECONSTRUCTION</div><div id="winner-sequence" class="winner-sequence">Awaiting analysis</div><div id="winner-meta" class="winner-meta">Run the model to identify the leading genome candidate.</div></div><div class="winner-score"><strong id="winner-score">—</strong><span>POSTERIOR</span></div></div>
+      </section>
+    </section>
+    <section class="panel model-panel"><div class="panel-heading"><div><div class="eyebrow">MODEL TRANSPARENCY</div><h2>How the inference works</h2></div><span class="step">02</span></div><div class="model-steps"><article><span class="model-num">01</span><h3>Graph construction</h3><p>Each k-mer becomes a directed edge from its (k−1)-prefix to its (k−1)-suffix. Repeated k-mers are retained as edge multiplicities.</p></article><article><span class="model-num">02</span><h3>Candidate paths</h3><p>Complete Eulerian traversals consume all observed k-mer edge copies. Each traversal spells a candidate genome sequence.</p></article><article><span class="model-num">03</span><h3>Read likelihood</h3><p>For each read, evaluate all possible placements. Matching bases contribute 1−ε; mismatches contribute ε/3.</p></article><article><span class="model-num">04</span><h3>Bayes' rule</h3><p>Use a uniform prior over enumerated paths and normalize likelihood × prior to obtain posterior probabilities.</p></article></div><div class="formula"><span>POSTERIOR</span><code>P(G | R) = [ P(R | G) × P(G) ] / Σ<sub>G′</sub> P(R | G′) × P(G′)</code><span>LOG-SPACE NORMALIZATION · NUMERICALLY STABLE</span></div></section>
+    <footer><span>GENOMELAB <b>·</b> DE BRUIJN + BAYESIAN INFERENCE</span><span>EDUCATIONAL SYNTHETIC-DATA MODEL</span></footer>
+  </main>
+</div><script src="/static/app.js"></script>
+</body></html>
